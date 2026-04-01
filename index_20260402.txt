@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body { font-family: sans-serif; padding: 20px; background: #1e1e1e; color: white; }
+    .card { background: #2d2d2d; padding: 20px; border-radius: 8px; max-width: 400px; }
+    input { width: 100%; padding: 8px; margin: 10px 0; border-radius: 4px; border: 1px solid #444; background: #3d3d3d; color: white; }
+    .res { color: #4af2a1; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="card">
+    <h3>庫存補貨計算機</h3>
+    週需求: <input type="number" id="w" value="100" oninput="calc()">
+    前置時間(天): <input type="number" id="l" value="7" oninput="calc()">
+    安全天數: <input type="number" id="s" value="7" oninput="calc()">
+    目前庫存: <input type="number" id="c" value="370" oninput="calc()">
+    <hr>
+    <p>日平均銷量: <span id="d" class="res">14.3</span></p>
+    <p>Min (最小): <span id="min" class="res">200</span></p>
+    <p>Max (最大): <span id="max" class="res">400</span></p>
+    <p>建議補貨量: <mark id="r" style="background:#4af2a1">30</mark></p>
+</div>
+<script>
+function calc(){
+    let w=parseFloat(document.getElementById('w').value)||0;
+    let l=parseFloat(document.getElementById('l').value)||0;
+    let s=parseFloat(document.getElementById('s').value)||0;
+    let c=parseFloat(document.getElementById('c').value)||0;
+    let d=w/7; let mn=d*(l+s); let mx=mn+(d*14);
+    document.getElementById('d').innerText=d.toFixed(1);
+    document.getElementById('min').innerText=Math.round(mn);
+    document.getElementById('max').innerText=Math.round(mx);
+    document.getElementById('r').innerText=Math.max(0,Math.round(mx-c));
+}
+</script>
+</body>
+</html>
